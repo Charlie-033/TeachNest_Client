@@ -7,12 +7,12 @@ import { getAuth } from "firebase/auth";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyCjEojzsuxQjKHy0ti9IBH1VZjuExY5KXs",
-  authDomain: "teach-nest-5531d.firebaseapp.com",
-  projectId: "teach-nest-5531d",
-  storageBucket: "teach-nest-5531d.firebasestorage.app",
-  messagingSenderId: "27990905420",
-  appId: "1:27990905420:web:095e181aabb48c821c9ae9"
+  apiKey: import.meta.env.VITE_apiKey,
+  authDomain: import.meta.env.VITE_authDomain,
+  projectId: import.meta.env.VITE_projectId,
+  storageBucket: import.meta.env.VITE_storageBucket,
+  messagingSenderId:import.meta.env.VITE_messagingSenderId,
+  appId: import.meta.env.VITE_appId
 };
 
 // Initialize Firebase
