@@ -8,7 +8,7 @@ const Footer = () => {
     <p className="font-bold">
       <span className="text-3xl">TeachNest</span>
       <br />
-      Providing reliable tech since 1992
+      Providing reliable knowledge since 2011
     </p>
     <p>Copyright © {new Date().getFullYear()} - All right reserved</p>
   </aside>

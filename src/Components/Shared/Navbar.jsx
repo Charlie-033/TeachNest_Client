@@ -19,7 +19,7 @@ const Navbar = () => {
     <>
       <li>
         <NavLink
-          className="px-5 py-1 border-b-2 border-transparent hover:border-primary transition-all duration-400 font-medium hover:font-semibold"
+          className="text-[#50727B] px-5 py-1 border-b-2 border-transparent hover:border-[#50727B] transition-all duration-400 font-medium hover:font-semibold"
           to="/"
         >
           Home
@@ -28,7 +28,7 @@ const Navbar = () => {
       <li>
         <NavLink
           to="/send-parcel"
-          className="px-5 py-1 border-b-2 border-transparent hover:border-primary transition-all duration-400 font-medium hover:font-semibold"
+          className="text-[#50727B] px-5 py-1 border-b-2 border-transparent hover:border-[#50727B] transition-all duration-400 font-medium hover:font-semibold"
         >
           All Classes
         </NavLink>
@@ -36,7 +36,7 @@ const Navbar = () => {
       <li>
         <NavLink
           to="/be-a-rider"
-          className="px-5 py-1 border-b-2 border-transparent hover:border-primary transition-all duration-400 font-medium hover:font-semibold"
+          className="text-[#50727B] px-5 py-1 border-b-2 border-transparent hover:border-[#50727B] transition-all duration-400 font-medium hover:font-semibold"
         >
           Teach on TeachNest
         </NavLink>
