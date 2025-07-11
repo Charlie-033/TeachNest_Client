@@ -1,9 +1,10 @@
 import React from "react";
 import { useForm } from "react-hook-form";
 import { Link, useLocation, useNavigate } from "react-router";
-import useAuth from "../../../Hooks/useAuth";
-import SocialLogin from "../SocialLogin/SocialLogin";
-import useAxios from "../../../Hooks/useAxios";
+import { motion } from "framer-motion";
+import useAuth from "../../hooks/useAuth";
+import useAxios from "../../hooks/useAxios";
+import SocialLogin from "./SocialLogin";
 
 const Login = () => {
     const {signIn} = useAuth();
@@ -97,8 +98,8 @@ const Login = () => {
 
           <p className="text-center mt-4 font-medium">
             Don't have an account?{" "}
-            <Link to={"/signup"} className="text-primary font-semibold">
-              Sign Up
+            <Link to={"/register"} className="text-primary font-semibold">
+              Register
             </Link>
           </p>
 

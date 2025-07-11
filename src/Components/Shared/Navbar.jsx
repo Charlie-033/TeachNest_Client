@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, NavLink } from "react-router";
-import useAuth from "../../Hooks/useAuth";
+import useAuth from "../../hooks/useAuth";
 import Logo from "./Logo";
 import NavbarEnd from "../UI/NavbarEnd";
 

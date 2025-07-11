@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from "react-router";
-import useAuth from "../../Hooks/useAuth";
+import useAuth from "../../hooks/useAuth";
 import useAxios from "../../hooks/useAxios";
 import SocialLogin from "./SocialLogin";
 import axios from "axios";
