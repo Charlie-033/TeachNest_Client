@@ -4,14 +4,14 @@
 @import "tailwindcss";
 
 @plugin "daisyui"{
-  /* themes: default --light */
+  themes: default --light
 }
 
 
-/* * {
+* {
   font-family: "Nunito", sans-serif;
-} */
-
-*{
-  font-family: "DM Serif Display", serif;
 }
+
+/* *{
+  font-family: "DM Serif Display", serif;
+} */
