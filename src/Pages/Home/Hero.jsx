@@ -4,14 +4,12 @@ import { useRef } from "react";
 const Hero = () => {
   const heroRef = useRef(null);
 
-  // Observe only the hero section scroll (not the full page scroll)
   const { scrollYProgress } = useScroll({
     target: heroRef,
-    offset: ["start start", "end start"], // when hero enters and exits viewport
+    offset: ["start start", "end start"],
   });
 
-  // Move the image up a little (parallax effect)
-  const y = useTransform(scrollYProgress, [0, 1], [0, -50]);
+  const y = useTransform(scrollYProgress, [0, 1], [0, -150]);
 
   return (
     <header ref={heroRef} className="relative h-[80vh] w-full overflow-hidden">
