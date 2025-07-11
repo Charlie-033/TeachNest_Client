@@ -1,20 +1,28 @@
 import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 
 const Hero = () => {
-  const { scrollY } = useScroll();
+  const heroRef = useRef(null);
 
-  const y = useTransform(scrollY, [0, 600], [0, -120]);
+  // Observe only the hero section scroll (not the full page scroll)
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"], // when hero enters and exits viewport
+  });
+
+  // Move the image up a little (parallax effect)
+  const y = useTransform(scrollYProgress, [0, 1], [0, -50]);
 
   return (
-    <header className="relative h-[75vh] w-full overflow-hidden">
+    <header ref={heroRef} className="relative h-[80vh] w-full overflow-hidden">
       <motion.img
         src="https://i.ibb.co/N2dpyz1n/E-Learning-banner-2.jpg"
-        alt="TeachNest banner"
+        alt="TeachNest Hero"
         style={{ y }}
-        className="absolute inset-0 h-full w-full object-cover opacity-80"
+        className="absolute top-0 left-0 w-full h-[120%] object-cover opacity-80"
       />
       <div className="absolute inset-0 bg-black/30" />
-      {/* Text */}
+
       <div className="relative z-10 flex h-full flex-col items-center justify-center text-center px-4">
         <h1 className="text-4xl md:text-6xl font-extrabold text-white drop-shadow">
           Find the Best Courses

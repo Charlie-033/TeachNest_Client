@@ -10,7 +10,7 @@ const NavbarEnd = ({ user, handleLogOut }) => {
   return (
     <div className="navbar-end relative">
       {!user ? (
-        <Link to="/login" className="border px-3 py-1 bg-[#50727B] text-gray-300 transition duration-500 ease-in-out animate-fade-in">
+        <Link to="/login" className="border px-3 py-1.5 bg-[#50727B] text-gray-300 transition duration-500 ease-in-out animate-fade-in">
           Login
         </Link>
       ) : (
