@@ -92,7 +92,7 @@ const Login = () => {
             <a className="link link-hover underline text-sm">Forgot password?</a>
           </div>
 
-          <button className="btn btn-primary text-white w-full mt-2">
+          <button className="btn btn-primary text-[#50727B] w-full mt-2">
             Login
           </button>
 
