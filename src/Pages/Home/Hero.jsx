@@ -14,7 +14,7 @@ const Hero = () => {
   return (
     <header ref={heroRef} className="relative h-[80vh] w-full overflow-hidden">
       <motion.img
-        src="https://i.ibb.co/N2dpyz1n/E-Learning-banner-2.jpg"
+        src="https://i.ibb.co/fYYgFzTb/Hero.jpg"
         alt="TeachNest Hero"
         style={{ y }}
         className="absolute top-0 left-0 w-full h-[120%] object-cover opacity-80"

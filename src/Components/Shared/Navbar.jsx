@@ -27,7 +27,7 @@ const Navbar = () => {
       </li>
       <li>
         <NavLink
-          to="/send-parcel"
+          to="/all-class"
           className="text-[#50727B] px-5 py-1 border-b-2 border-transparent hover:border-[#50727B] transition-all duration-400 font-medium hover:font-semibold"
         >
           All Classes
@@ -35,7 +35,7 @@ const Navbar = () => {
       </li>
       <li>
         <NavLink
-          to="/be-a-rider"
+          to="/teach-on-teachnest"
           className="text-[#50727B] px-5 py-1 border-b-2 border-transparent hover:border-[#50727B] transition-all duration-400 font-medium hover:font-semibold"
         >
           Teach on TeachNest

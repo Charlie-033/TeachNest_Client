@@ -7,7 +7,7 @@ const InspireTeachers = () => {
         {/* Left Side - Banner Image */}
         <div className="w-full lg:w-1/2">
           <img
-            src="/images/teach-banner.jpg" // Replace with your actual banner image path
+            src="https://i.ibb.co/39vzh3xt/Instructor.jpg"
             alt="Inspire Teaching"
             className="rounded-2xl shadow-xl w-full object-cover"
           />
@@ -25,7 +25,7 @@ const InspireTeachers = () => {
           </p>
 
           <Link to="/teach-on-teachnest">
-            <button className="btn btn-primary text-white px-6 py-3 rounded-xl shadow-md hover:scale-105 transition">
+            <button className="btn btn-primary text-black px-6 py-3 rounded text-lg shadow-md hover:scale-105 transition">
               Start Teaching Today
             </button>
           </Link>
