@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import useAuth from "../../hooks/useAuth";
 import useAxios from "../../hooks/useAxios";
 import SocialLogin from "./SocialLogin";
+import Swal from "sweetalert2";
 
 const Login = () => {
     const {signIn} = useAuth();
@@ -36,6 +37,7 @@ const Login = () => {
 
     navigate(from, { replace: true });
   } catch (error) {
+    Swal.fire("Error logging in user!", error)
     console.error("Error logging in user:", error);
   }
 };

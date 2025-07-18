@@ -1,11 +1,11 @@
 import axios from "axios";
 
-const Axios = axios.create({
+const AxiosURL = axios.create({
     baseURL: 'http://localhost:5001'
 })
 
 const useAxios = () => {
-    return Axios
+    return AxiosURL
 };
 
 export default useAxios;
