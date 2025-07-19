@@ -4,6 +4,9 @@ import Home from "../Pages/Home/Home";
 import Login from "../Pages/Auth/Login";
 import Register from "../Pages/Auth/Register";
 import TeachForm from "../Pages/Form/TeachForm";
+import PrivateRoute from "../routes/PrivateRoute";
+import Forbidden from "../Pages/Others/Forbidden";
+import Error from "../Pages/Others/Error";
 
 
 export const router = createBrowserRouter([
@@ -25,7 +28,17 @@ export const router = createBrowserRouter([
             },
             {
                 path: '/teach-on-teachnest',
-                element: <TeachForm/>
+                element: <PrivateRoute>
+                        <TeachForm/>
+                    </PrivateRoute>
+            },
+            {
+                path: '/forbidden',
+                element: <Forbidden/>
+            },
+            {
+                path: '*',
+                element: <Error/>
             }
         ]
     }
