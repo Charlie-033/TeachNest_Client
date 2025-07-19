@@ -2,7 +2,6 @@ import { useForm } from "react-hook-form";
 import { Link, useLocation, useNavigate } from "react-router";
 import { motion } from "framer-motion";
 import useAuth from "../../hooks/useAuth";
-import useAxios from "../../hooks/useAxios";
 import SocialLogin from "./SocialLogin";
 import Swal from "sweetalert2";
 
@@ -10,7 +9,6 @@ const Login = () => {
     const {signIn} = useAuth();
     const location = useLocation();
     const navigate = useNavigate();
-    const Axios = useAxios()
     const { register, handleSubmit, watch, formState: {errors} } = useForm();
 
   const from = location.state?.from?.pathname || "/"
@@ -24,16 +22,6 @@ const Login = () => {
     const userCredential = await signIn(email, password);
     const user = userCredential.user;
     console.log("User logged in successfully:", user);
-
-    // ✅ Update last_logged_in time
-    // const userInfo = {
-    //   email: user?.email,           // must match backend's query
-    //   last_logged_in: new Date()    // use current time
-    // };
-
-    // const response = await Axios.post('/users', userInfo);
-    // console.log("User updated:", response.data);
-
     navigate(from, { replace: true });
   } catch (error) {
     Swal.fire("Error logging in user!", error)

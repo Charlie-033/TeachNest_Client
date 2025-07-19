@@ -25,7 +25,7 @@ const NavbarEnd = ({ user, handleLogOut }) => {
           {isDropdownOpen && (
             <div className="absolute right-0 mt-2 w-48 bg-white shadow-md rounded-lg z-50 py-2">
               <div className="px-4 py-2 text-gray-800 font-semibold">
-                {user.email || "User"}
+                {user.displayName || "User"}
               </div>
               <hr />
               <Link

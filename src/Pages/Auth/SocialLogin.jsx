@@ -21,7 +21,7 @@ const SocialLogin = () => {
         name: user?.displayName,
         image: user?.photoURL,
         email: user?.email,
-        role: "user", // Default role
+        role: "student", // Default role
         created_at: new Date(user?.metadata?.creationTime),
         last_logged_in: new Date(),
       };

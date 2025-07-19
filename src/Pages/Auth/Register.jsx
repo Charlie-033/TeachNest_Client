@@ -47,7 +47,7 @@ const Register = () => {
         name,
         image: imageUrl,
         email,
-        role: "user",
+        role: "student",
         created_at: new Date(),
         last_logged_in: new Date(),
       };

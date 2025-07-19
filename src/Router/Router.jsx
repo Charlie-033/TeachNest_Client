@@ -7,6 +7,7 @@ import TeachForm from "../Pages/Form/TeachForm";
 import PrivateRoute from "../routes/PrivateRoute";
 import Forbidden from "../Pages/Others/Forbidden";
 import Error from "../Pages/Others/Error";
+import DashboardLayout from "../Layouts/DashboardLayout";
 
 
 export const router = createBrowserRouter([
@@ -41,5 +42,10 @@ export const router = createBrowserRouter([
                 element: <Error/>
             }
         ]
+    },
+    {
+        path: '/dashboard',
+        element: <PrivateRoute><DashboardLayout/></PrivateRoute>,
+        children: []
     }
 ])
