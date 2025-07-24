@@ -1,20 +1,24 @@
 import { useForm } from "react-hook-form";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import axiosSecure from "../../api/axiosSecure";
-import useAuth from "../../hooks/useAuth";
 import Swal from "sweetalert2";
 import { useEffect } from "react";
+import useAuth from "../../../hooks/useAuth";
+import useAxiosSecure from "../../../hooks/useAxiosSecure";
+import Loading from "../../../Components/UI/Loading";
 
 const MyProfile = () => {
   const { user } = useAuth();
   const email = user?.email;
   const queryClient = useQueryClient();
+  const axiosSecure = useAxiosSecure()
 
   // Fetch user profile
   const { data: userData = {}, isLoading } = useQuery({
     queryKey: ["userProfile", email],
     queryFn: async () => {
-      const res = await axiosSecure.get(`/users/${email}`);
+      const res = await axiosSecure.get(`/users/email`,{
+        params: {email}
+      });
       return res.data;
     },
     enabled: !!email,
@@ -35,7 +39,7 @@ const MyProfile = () => {
 
   const updateMutation = useMutation({
     mutationFn: async (data) => {
-      await axiosSecure.patch(`/users/${email}`, data);
+      await axiosSecure.patch(`/users/email/${email}`, data);
     },
     onSuccess: () => {
       queryClient.invalidateQueries(["userProfile", email]);
@@ -50,7 +54,7 @@ const MyProfile = () => {
     updateMutation.mutate(data);
   };
 
-  if (isLoading) return <div className="text-center py-10">Loading...</div>;
+  if (isLoading) return <Loading/>;
 
   return (
     <div className="max-w-6xl mx-auto p-4 grid md:grid-cols-2 gap-6 mt-10">
