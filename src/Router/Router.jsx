@@ -11,6 +11,7 @@ import DashboardLayout from "../Layouts/DashboardLayout";
 import AdminRoute from "../routes/AdminRoute";
 import TeacherRequest from "../Pages/Dashboard/Admin/TeacherRequest";
 import ManageUsers from "../Pages/Dashboard/Admin/ManageUsers";
+import MyProfile from "../Pages/Dashboard/Shared/MyProfile";
 
 
 export const router = createBrowserRouter([
@@ -50,6 +51,10 @@ export const router = createBrowserRouter([
         path: '/dashboard',
         element: <PrivateRoute><DashboardLayout/></PrivateRoute>,
         children: [
+            {
+                index: true,
+                element: <MyProfile/>
+            },
             // Admin routes
             {
                 path: 'teachers-requests',

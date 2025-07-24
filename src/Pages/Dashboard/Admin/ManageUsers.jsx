@@ -59,7 +59,7 @@ const ManageUsers = () => {
       <input
         type="text"
         placeholder="Search by name or email"
-        className="input input-bordered w-full max-w-md mb-4"
+        className="input input-bordered w-full max-w-md mb-4 border-2"
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
@@ -67,7 +67,7 @@ const ManageUsers = () => {
       {/* Table */}
       <div className="overflow-x-auto">
         <table className="table table-zebra w-full">
-          <thead>
+          <thead className="border-b">
             <tr>
               <th>#</th>
               <th>User Image</th>
