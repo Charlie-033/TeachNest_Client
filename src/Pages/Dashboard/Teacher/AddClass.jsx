@@ -64,7 +64,7 @@ const AddClass = () => {
           <input
             type="text"
             {...register("title", { required: true })}
-            className="input input-bordered w-full mt-1"
+            className="input input-bordered w-full mt-1 border-b"
             placeholder="Enter class title"
           />
           {errors.title && (
@@ -79,7 +79,7 @@ const AddClass = () => {
             type="text"
             value={user?.displayName}
             disabled
-            className="input input-bordered w-full mt-1 bg-gray-100"
+            className="input input-bordered w-full mt-1 border-b bg-gray-100"
           />
         </div>
 
@@ -90,7 +90,7 @@ const AddClass = () => {
             type="text"
             value={user?.email}
             disabled
-            className="input input-bordered w-full mt-1 bg-gray-100"
+            className="input input-bordered w-full mt-1 border-b bg-gray-100"
           />
         </div>
 
@@ -101,7 +101,7 @@ const AddClass = () => {
             type="number"
             step="1"
             {...register("price", { required: true, min: 1 })}
-            className="input input-bordered w-full mt-1"
+            className="input input-bordered w-full mt-1 border-b"
             placeholder="Enter price"
           />
           {errors.price && (
@@ -114,7 +114,7 @@ const AddClass = () => {
           <label className="font-medium">Description</label>
           <textarea
             {...register("description", { required: true })}
-            className="textarea textarea-bordered w-full mt-1"
+            className="textarea textarea-bordered w-full mt-1 border-b"
             placeholder="Enter class description"
           />
           {errors.description && (
