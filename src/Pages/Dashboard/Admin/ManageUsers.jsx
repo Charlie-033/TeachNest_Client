@@ -73,6 +73,7 @@ const ManageUsers = () => {
               <th>User Image</th>
               <th>Name</th>
               <th>Email</th>
+              <th>Role</th>
               <th>Make Admin</th>
             </tr>
           </thead>
@@ -89,6 +90,7 @@ const ManageUsers = () => {
                 </td>
                 <td>{user.name}</td>
                 <td>{user.email}</td>
+                <td>{user.role}</td>
                 <td>
                   {user.role === "admin" ? (
                     <button className="btn btn-disabled btn-sm">

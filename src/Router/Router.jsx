@@ -12,6 +12,8 @@ import AdminRoute from "../routes/AdminRoute";
 import TeacherRequest from "../Pages/Dashboard/Admin/TeacherRequest";
 import ManageUsers from "../Pages/Dashboard/Admin/ManageUsers";
 import MyProfile from "../Pages/Dashboard/Shared/MyProfile";
+import TeacherRoute from "../routes/TeacherRoute";
+import AddClass from "../Pages/Dashboard/Teacher/AddClass";
 
 
 export const router = createBrowserRouter([
@@ -63,6 +65,11 @@ export const router = createBrowserRouter([
             {
                 path: 'manage-users',
                 element: <AdminRoute><ManageUsers/></AdminRoute>
+            },
+            // Teacher Route
+            {
+                path: 'add-class',
+                element: <TeacherRoute><AddClass/></TeacherRoute>
             }
         ]
     }

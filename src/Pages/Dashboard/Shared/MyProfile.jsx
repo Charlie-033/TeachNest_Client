@@ -35,7 +35,7 @@ const MyProfile = () => {
         bio: userData.bio || "",
       });
     }
-  }, [userData, reset]);
+  }, []); //dependency [userData, reset]
 
   const updateMutation = useMutation({
     mutationFn: async (data) => {

@@ -119,7 +119,7 @@ const DashboardLayout = () => {
                 My Classes
               </NavLink>
               <NavLink
-                to="/dashboard/add-content"
+                to="/dashboard/add-class"
                 onClick={closeSidebar}
                 className={({ isActive }) =>
                   `block py-2 px-4 rounded hover:bg-gray-800 ${
