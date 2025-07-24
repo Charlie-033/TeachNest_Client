@@ -8,6 +8,9 @@ import PrivateRoute from "../routes/PrivateRoute";
 import Forbidden from "../Pages/Others/Forbidden";
 import Error from "../Pages/Others/Error";
 import DashboardLayout from "../Layouts/DashboardLayout";
+import AdminRoute from "../routes/AdminRoute";
+import TeacherRequest from "../Pages/Dashboard/Admin/TeacherRequest";
+import ManageUsers from "../Pages/Dashboard/Admin/ManageUsers";
 
 
 export const router = createBrowserRouter([
@@ -46,6 +49,16 @@ export const router = createBrowserRouter([
     {
         path: '/dashboard',
         element: <PrivateRoute><DashboardLayout/></PrivateRoute>,
-        children: []
+        children: [
+            // Admin routes
+            {
+                path: 'teachers-requests',
+                element: <AdminRoute><TeacherRequest/></AdminRoute>
+            },
+            {
+                path: 'manage-users',
+                element: <AdminRoute><ManageUsers/></AdminRoute>
+            }
+        ]
     }
 ])

@@ -1,14 +1,37 @@
-import { Link } from "react-router";
-import { useState } from "react";
+import { Link, useLocation } from "react-router";
+import { useEffect, useRef, useState } from "react";
 import "./animation.css";
 
 const NavbarEnd = ({ user, handleLogOut }) => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const location = useLocation();
+  const dropdownRef = useRef(null);
 
   const toggleDropdown = () => setIsDropdownOpen(!isDropdownOpen);
 
+   // Close dropdown on outside click
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target)
+      ) {
+        setIsDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
+  // Close dropdown on route change
+  useEffect(() => {
+    setIsDropdownOpen(false);
+  }, [location]);
+
   return (
-    <div className="navbar-end relative">
+    <div className="navbar-end relative" ref={dropdownRef}>
       {!user ? (
         <Link to="/login" className="border px-3 py-1.5 bg-[#50727B] text-gray-300 transition duration-500 ease-in-out animate-fade-in">
           Login
@@ -49,67 +72,3 @@ const NavbarEnd = ({ user, handleLogOut }) => {
 };
 
 export default NavbarEnd;
-
-
-// After
-
-// import { useState, useRef, useEffect } from "react";
-// import { Link } from "react-router-dom";
-// import useUserInfo from "../../hooks/useUserInfo"; // your custom hook
-
-// const NavbarEnd = ({ handleLogout }) => {
-//   const { userInfo } = useUserInfo();
-//   const [isOpen, setIsOpen] = useState(false);
-//   const dropdownRef = useRef(null);
-
-//   // ✅ Close dropdown on outside click
-//   useEffect(() => {
-//     const handleClickOutside = (event) => {
-//       if (
-//         dropdownRef.current &&
-//         !dropdownRef.current.contains(event.target)
-//       ) {
-//         setIsOpen(false);
-//       }
-//     };
-
-//     document.addEventListener("mousedown", handleClickOutside);
-//     return () => document.removeEventListener("mousedown", handleClickOutside);
-//   }, []);
-
-//   return (
-//     <div className="navbar-end">
-//       {userInfo?.photo ? (
-//         <div className="relative" ref={dropdownRef}>
-//           <button
-//             className="btn btn-ghost btn-circle avatar"
-//             onClick={() => setIsOpen((prev) => !prev)}
-//           >
-//             <div className="w-10 rounded-full">
-//               <img src={userInfo.photo} alt="User" />
-//             </div>
-//           </button>
-
-//           {isOpen && (
-//             <ul className="absolute right-0 mt-3 z-50 p-2 shadow menu menu-sm dropdown-content bg-base-100 rounded-box w-52">
-//               <li>
-//                 <span className="text-sm font-semibold">{userInfo.name}</span>
-//               </li>
-//               <li>
-//                 <Link to="/dashboard">Dashboard</Link>
-//               </li>
-//               <li>
-//                 <button onClick={handleLogout}>Logout</button>
-//               </li>
-//             </ul>
-//           )}
-//         </div>
-//       ) : (
-//         <Link to="/login" className="btn btn-primary text-white">Login</Link>
-//       )}
-//     </div>
-//   );
-// };
-
-// export default NavbarEnd;
-

@@ -52,6 +52,7 @@ const DashboardLayout = () => {
         <nav className="p-4 space-y-2">
           <NavLink
             to="/dashboard"
+            end
             onClick={closeSidebar}
             className={({ isActive }) =>
               `block py-2 px-4 rounded hover:bg-gray-800 ${
@@ -89,7 +90,7 @@ const DashboardLayout = () => {
                 📝 Teachers Requests
               </NavLink>
               <NavLink
-                to="/dashboard/teachers-requests"
+                to="/dashboard/all-classes"
                 onClick={closeSidebar}
                 className={({ isActive }) =>
                   `block py-2 px-4 rounded hover:bg-gray-800 ${

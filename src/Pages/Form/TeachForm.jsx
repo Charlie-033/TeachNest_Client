@@ -29,7 +29,7 @@ const TeachForm = () => {
   // 2. Submit application mutation
   const submitMutation = useMutation({
     mutationFn: async (formData) => {
-      const res = await axiosURL.post("/teacher-requests", formData);
+      const res = await axiosSecure.post("/teacher-requests", formData);
       return res.data;
     },
     onSuccess: () => {
