@@ -19,6 +19,10 @@ import MyClasses from "../Pages/Dashboard/Teacher/MyClasses";
 import UpdateClass from "../Pages/Dashboard/Teacher/UpdateClass";
 import ClassDetails from "../Pages/Dashboard/Teacher/ClassDetails";
 import ClassProgress from "../Pages/Dashboard/Admin/ClassProgress";
+import AllClass from "../Pages/Home/AllClass";
+import PaymentPage from "../Pages/Dashboard/Student/PaymentPage";
+import StudentRoute from "../routes/StudentRoute";
+import Payment from "../Pages/Dashboard/Student/Payment";
 
 
 export const router = createBrowserRouter([
@@ -43,6 +47,14 @@ export const router = createBrowserRouter([
                 element: <PrivateRoute>
                         <TeachForm/>
                     </PrivateRoute>
+            },
+            {
+                path: '/all-class',
+                element: <AllClass/>
+            },
+            {
+                path: '/class/:id',
+                element: <PrivateRoute><PaymentPage/></PrivateRoute>
             },
             {
                 path: '/forbidden',
@@ -95,6 +107,11 @@ export const router = createBrowserRouter([
             {
                 path: 'my-class/details/:id',
                 element: <TeacherRoute><ClassDetails/></TeacherRoute>
+            },
+            // Student Route
+            {
+                path: 'payment/:id',
+                element: <StudentRoute><Payment/></StudentRoute>
             }
         ]
     }
