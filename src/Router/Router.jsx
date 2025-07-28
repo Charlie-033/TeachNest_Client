@@ -17,6 +17,8 @@ import AddClass from "../Pages/Dashboard/Teacher/AddClass";
 import AllClasses from "../Pages/Dashboard/Admin/AllClasses";
 import MyClasses from "../Pages/Dashboard/Teacher/MyClasses";
 import UpdateClass from "../Pages/Dashboard/Teacher/UpdateClass";
+import ClassDetails from "../Pages/Dashboard/Teacher/ClassDetails";
+import ClassProgress from "../Pages/Dashboard/Admin/ClassProgress";
 
 
 export const router = createBrowserRouter([
@@ -73,6 +75,10 @@ export const router = createBrowserRouter([
                 path: 'all-classes',
                 element: <AdminRoute><AllClasses/></AdminRoute>
             },
+            {
+                path: 'class/progress/:id',
+                element: <AdminRoute><ClassProgress/></AdminRoute>
+            },
             // Teacher Route
             {
                 path: 'add-class',
@@ -85,6 +91,10 @@ export const router = createBrowserRouter([
             {
                 path: 'my-class/edit/:id',
                 element: <TeacherRoute><UpdateClass/></TeacherRoute>
+            },
+            {
+                path: 'my-class/details/:id',
+                element: <TeacherRoute><ClassDetails/></TeacherRoute>
             }
         ]
     }

@@ -3,11 +3,13 @@ import { useState } from "react";
 import Swal from "sweetalert2";
 import useAxiosSecure from "../../../hooks/useAxiosSecure";
 import Loading from "../../../Components/UI/Loading";
+import { useNavigate } from "react-router";
 
 const AllClasses = () => {
   const axiosSecure = useAxiosSecure();
   const queryClient = useQueryClient();
   const [selectedClass, setSelectedClass] = useState(null);
+  const navigate = useNavigate();
 
   // 1. Fetch all classes
   const { data: allClasses = [], isLoading } = useQuery({
@@ -109,7 +111,7 @@ const AllClasses = () => {
                 <button
                   className="btn btn-xs btn-info"
                   disabled={cls.status !== "accepted"}
-                  onClick={() => Swal.fire("Progress", `Class ID: ${cls._id}`, "info")}
+                  onClick={() => navigate(`/dashboard/class/progress/${cls._id}`)}
                 >
                   Progress
                 </button>

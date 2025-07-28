@@ -95,7 +95,7 @@ const MyClasses = () => {
               Delete
             </button>
             <button
-              onClick={() => navigate(`/dashboard/my-class/${cls._id}`)}
+              onClick={() => navigate(`/dashboard/my-class/details/${cls._id}`)}
               className="btn btn-sm btn-secondary"
               disabled={cls.status !== "accepted"}
             >
