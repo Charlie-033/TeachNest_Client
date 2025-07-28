@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import Swal from "sweetalert2";
 import useAxiosSecure from "../../../hooks/useAxiosSecure";
 import useAuth from "../../../hooks/useAuth";
+import Loading from "../../../Components/UI/Loading";
 
 const MyClasses = () => {
   const { user } = useAuth();
@@ -35,7 +36,7 @@ const MyClasses = () => {
   });
 
   // 3. UI
-  if (isLoading) return <p className="text-center py-10">Loading...</p>;
+  if (isLoading) return <Loading/>;
 
   return (
     <div className="p-4 grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">

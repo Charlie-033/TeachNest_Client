@@ -16,6 +16,7 @@ import TeacherRoute from "../routes/TeacherRoute";
 import AddClass from "../Pages/Dashboard/Teacher/AddClass";
 import AllClasses from "../Pages/Dashboard/Admin/AllClasses";
 import MyClasses from "../Pages/Dashboard/Teacher/MyClasses";
+import UpdateClass from "../Pages/Dashboard/Teacher/UpdateClass";
 
 
 export const router = createBrowserRouter([
@@ -80,6 +81,10 @@ export const router = createBrowserRouter([
             {
                 path: 'my-classes',
                 element: <TeacherRoute><MyClasses/></TeacherRoute>
+            },
+            {
+                path: 'my-class/edit/:id',
+                element: <TeacherRoute><UpdateClass/></TeacherRoute>
             }
         ]
     }

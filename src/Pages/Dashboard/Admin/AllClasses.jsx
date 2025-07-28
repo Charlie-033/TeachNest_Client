@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import Swal from "sweetalert2";
 import useAxiosSecure from "../../../hooks/useAxiosSecure";
+import Loading from "../../../Components/UI/Loading";
 
 const AllClasses = () => {
   const axiosSecure = useAxiosSecure();
@@ -39,7 +40,7 @@ const AllClasses = () => {
     },
   });
 
-  if (isLoading) return <p className="text-center py-20">Loading...</p>;
+  if (isLoading) return <Loading/>;
 
   return (
     <div className="overflow-x-auto px-4 py-6">
