@@ -2,22 +2,26 @@ import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import Loading from "../../Components/UI/Loading";
+import { useState } from "react";
 
 const AllClass = () => {
   const axiosSecure = useAxiosSecure();
   const navigate = useNavigate();
+  const [page, setPage] = useState(1);
+  const limit = 3;
 
-  const { data: approvedClasses = [], isLoading } = useQuery({
-    queryKey: ["approvedClasses"],
+  const { data = {}, isLoading } = useQuery({
+    queryKey: ["approvedClasses", page],
     queryFn: async () => {
-      const res = await axiosSecure.get("/class/approved");
+      const res = await axiosSecure.get(`/class/approved?page=${page}&limit=${limit}`);
       return res.data;
     },
   });
 
-  if (isLoading) {
-    return <Loading/>;
-  }
+  const approvedClasses = data.data || [];
+  const totalPages = data.totalPages || 1;
+
+  if (isLoading) return <Loading />;
 
   return (
     <div className="max-w-6xl mx-auto p-6">
@@ -49,8 +53,26 @@ const AllClass = () => {
           </div>
         ))}
       </div>
+
+      {/* Pagination */}
+      <div className="flex justify-center mt-10 space-x-2">
+        {Array.from({ length: totalPages }, (_, i) => (
+          <button
+            key={i}
+            onClick={() => setPage(i + 1)}
+            className={`px-4 py-2 border rounded ${
+              page === i + 1
+                ? "bg-blue-600 text-white"
+                : "bg-white text-black"
+            }`}
+          >
+            {i + 1}
+          </button>
+        ))}
+      </div>
     </div>
   );
 };
 
 export default AllClass;
+

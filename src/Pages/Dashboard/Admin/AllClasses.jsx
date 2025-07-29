@@ -23,7 +23,7 @@ const AllClasses = () => {
   // 2. Approve mutation
   const approveMutation = useMutation({
     mutationFn: async (id) => {
-      await axiosSecure.patch(`/classes/${id}`, { status: "accepted" });
+      await axiosSecure.patch(`/class/${id}`, { status: "accepted" });
     },
     onSuccess: () => {
       queryClient.invalidateQueries(["allClasses"]);
@@ -34,7 +34,7 @@ const AllClasses = () => {
   // 3. Reject mutation
   const rejectMutation = useMutation({
     mutationFn: async (id) => {
-      await axiosSecure.patch(`/classes/${id}`, { status: "rejected" });
+      await axiosSecure.patch(`/class/${id}`, { status: "rejected" });
     },
     onSuccess: () => {
       queryClient.invalidateQueries(["allClasses"]);
