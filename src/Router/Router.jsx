@@ -23,6 +23,8 @@ import AllClass from "../Pages/Home/AllClass";
 import PaymentPage from "../Pages/Dashboard/Student/PaymentPage";
 import StudentRoute from "../routes/StudentRoute";
 import Payment from "../Pages/Dashboard/Student/Payment";
+import MyEnroll from "../Pages/Dashboard/Student/MyEnroll";
+import MyEnrollClassDetails from "../Pages/Dashboard/Student/MyEnrollClassDetails";
 
 
 export const router = createBrowserRouter([
@@ -112,6 +114,14 @@ export const router = createBrowserRouter([
             {
                 path: 'payment/:id',
                 element: <StudentRoute><Payment/></StudentRoute>
+            },
+            {
+                path: 'enrolled-classes',
+                element: <StudentRoute><MyEnroll/></StudentRoute>
+            },
+            {
+                path: 'enrolled-classes/:id',
+                element: <StudentRoute><MyEnrollClassDetails/></StudentRoute>
             }
         ]
     }

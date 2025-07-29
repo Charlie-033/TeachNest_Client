@@ -61,6 +61,7 @@ const ClassDetails = () => {
       deadline: form.deadline.value,
       description: form.description.value,
       classId: id,
+      teacher: classInfo.name
     };
     assignmentMutation.mutate(newAssignment);
   };

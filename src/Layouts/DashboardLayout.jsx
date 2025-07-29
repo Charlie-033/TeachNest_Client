@@ -135,7 +135,7 @@ const DashboardLayout = () => {
           {role === "student" && (
             <>
               <NavLink
-                to="/dashboard/my-courses"
+                to="/dashboard/enrolled-classes"
                 onClick={closeSidebar}
                 className={({ isActive }) =>
                   `block py-2 px-4 rounded hover:bg-gray-800 ${
@@ -146,7 +146,7 @@ const DashboardLayout = () => {
                 <FaUserGraduate className="inline mr-2" />
                 My Enroll Class
               </NavLink>
-              <NavLink
+              {/* <NavLink
                 to="/dashboard/payment-history"
                 onClick={closeSidebar}
                 className={({ isActive }) =>
@@ -156,7 +156,7 @@ const DashboardLayout = () => {
                 }
               >
                 💳 Payment History
-              </NavLink>
+              </NavLink> */}
             </>
           )}
         </nav>
