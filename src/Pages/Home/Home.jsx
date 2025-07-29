@@ -1,20 +1,20 @@
 import Hero from './Hero';
 import Partners from './Partners';
-import TopCourses from './TopCourses';
-import TeacherFeedback from './TeacherFeedback';
-import Stats from './Stats';
 import InspireTeachers from './InspireTeachers';
 import BestTeachers from './BestTeachers';
 import Commitment from './Commitment';
+import PopularClasses from './PopularClasses';
+import FeedbackCarousel from './FeedBackCarousel';
+import WebsiteStats from './WebsiteStats';
 
 const Home = () => {
     return (
         <div>
             <Hero/>
             <Partners/>
-            <TopCourses/>
-            <TeacherFeedback/>
-            <Stats/>
+            <PopularClasses/>
+            <FeedbackCarousel/>
+            <WebsiteStats/>
             <InspireTeachers/>
             <BestTeachers/>
             <Commitment/>
