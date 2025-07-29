@@ -26,7 +26,7 @@ const CheckOut = ({classId}) => {
   });
 
   if (isPending) return <Loading/>;
-    console.log(classInfo);
+    // console.log(classInfo);
   const amount = classInfo.price;
 
   //   Handle submit
@@ -49,17 +49,17 @@ const CheckOut = ({classId}) => {
       //   console.log("[Error]", error);
     } else {
       setError("");
-      console.log("[PaymentMethod]", paymentMethod);
+      // console.log("[PaymentMethod]", paymentMethod);
     }
 
     // create payment intent
     const response = await axiosSecure.post("/create-payment-intent", {
       classId,
     });
-    console.log("res form intent", response);
+    // console.log("res form intent", response);
 
     const { clientSecret } = response.data;
-    console.log(clientSecret);
+    // console.log(clientSecret);
 
     // Confirm Payment
     const result = await stripe.confirmCardPayment(clientSecret, {
@@ -74,15 +74,15 @@ const CheckOut = ({classId}) => {
 
     if (result.error) {
       setError(result?.error?.message);
-      console.log(result?.error?.message);
+      // console.log(result?.error?.message);
     } else {
       setError("");
       if (result?.paymentIntent?.status === "succeeded") {
         const transactionId = result?.paymentIntent?.id;
         const paymentMethod = result?.paymentIntent?.payment_method_types;
-        console.log(transactionId, paymentMethod)
-        console.log("Payment succeeded!");
-        console.log(result);
+        // console.log(transactionId, paymentMethod)
+        // console.log("Payment succeeded!");
+        // console.log(result);
 
         // mark parcel as paid and record payment history
         const paymentData = {
@@ -97,7 +97,7 @@ const CheckOut = ({classId}) => {
           paymentData
         );
         if (paymentResponse.data?.paymentResult?.insertedId) {
-          console.log("Payment successfull");
+          // console.log("Payment successfull");
           Swal.fire({
             title: "Payment Successful!",
             icon: "success",

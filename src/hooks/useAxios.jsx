@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const AxiosURL = axios.create({
-    baseURL: 'http://localhost:5001'
+    baseURL: 'https://teach-nest-server.vercel.app'
 })
 
 const useAxios = () => {

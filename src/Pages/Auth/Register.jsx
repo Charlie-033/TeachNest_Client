@@ -27,7 +27,7 @@ const Register = () => {
 
     // ⬇️ Upload image before signUp
     const imageFile = data.image[0];
-    console.log(imageFile);
+    // console.log(imageFile);
     // URL.createObjectURL(image);
     const formData = new FormData();
     formData.append("image", imageFile);
@@ -41,7 +41,7 @@ const Register = () => {
       const imageUrl = uploadRes.data?.data?.url;
 
       const userCredential = await signUp(email, password);
-      console.log("User registered successfully:", userCredential.user);
+      // console.log("User registered successfully:", userCredential.user);
 
       const userInfo = {
         name,
@@ -53,7 +53,7 @@ const Register = () => {
       };
 
       const response = await AxiosURL.post("/users", userInfo);
-      console.log(response.data);
+      // console.log(response.data);
 
       const profileInfo = {
         displayName: name,
@@ -61,7 +61,7 @@ const Register = () => {
       };
 
       await updateUserProfile(profileInfo);
-      console.log("Profile info updated!");
+      // console.log("Profile info updated!");
 
       navigate(from, { replace: true });
     } catch (error) {

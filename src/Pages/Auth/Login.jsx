@@ -21,7 +21,7 @@ const Login = () => {
   try {
     const userCredential = await signIn(email, password);
     const user = userCredential.user;
-    console.log("User logged in successfully:", user);
+    // console.log("User logged in successfully:", user);
     navigate(from, { replace: true });
   } catch (error) {
     Swal.fire("Error logging in user!", error)

@@ -4,7 +4,7 @@ import useAxiosSecure from "../../../hooks/useAxiosSecure";
 
 const ClassProgress = () => {
   const { id } = useParams();
-  console.log(id)
+  // console.log(id)
   const axiosSecure = useAxiosSecure();
 
   // 1. Get Class Info
@@ -30,7 +30,7 @@ const ClassProgress = () => {
   const { data: submissionCount = 0 } = useQuery({
     queryKey: ["submissionCount", id],
     queryFn: async () => {
-      const res = await axiosSecure.get(`/submissions/count/admin/${id}`);
+      const res = await axiosSecure.get(`/submissions/count/${id}`);
       return res.data.count;
     },
   });

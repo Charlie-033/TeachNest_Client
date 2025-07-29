@@ -17,7 +17,7 @@ const AuthProvider = ({ children }) => {
   const axiosURL = useAxios();
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
-  console.log(user?.email);
+  // console.log(user?.email);
 
   const signUp = (email, password) => {
     setLoading(true);
@@ -55,7 +55,7 @@ const AuthProvider = ({ children }) => {
             { email: currUser?.email }
           )
           .then((res) => {
-            console.log("token after jwt", res.data);
+            // console.log("token after jwt", res.data);
             // set to local storage
             const token = res.data.token;
             localStorage.setItem("token", token);

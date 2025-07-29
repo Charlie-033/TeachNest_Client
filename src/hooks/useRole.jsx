@@ -15,7 +15,7 @@ const useRole = () => {
     },
   });
 
-  console.log(roleData.role)
+  // console.log(roleData.role)
 
   return {
     role: roleData.role || "student", // fallback to "student"

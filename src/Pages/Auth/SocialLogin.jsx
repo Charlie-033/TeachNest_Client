@@ -13,7 +13,7 @@ const SocialLogin = () => {
   const handleGoogleSignIn = async () => {
     try {
       const userCredential = await googleSignIn();
-      console.log("Logged in with Google successfully:", userCredential.user);
+      // console.log("Logged in with Google successfully:", userCredential.user);
 
       const user = userCredential.user;
 
@@ -28,7 +28,7 @@ const SocialLogin = () => {
 
       // Save user to database
       const response = await Axios.post("/users", userInfo);
-      console.log(response.data);
+      // console.log(response.data);
 
       // Navigate to the intended page
       navigate(from || "/"); // fallback in case `from` is undefined

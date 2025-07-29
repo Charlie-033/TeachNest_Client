@@ -19,7 +19,7 @@ const AddClass = () => {
 
   const onSubmit = async (data) => {
     const imageFile = data.image[0];
-    console.log(imageFile);
+    // console.log(imageFile);
     const formData = new FormData();
     formData.append("image", imageFile);
 
@@ -29,7 +29,7 @@ const AddClass = () => {
         formData
       );
       const imageUrl = uploadRes.data?.data?.url;
-      console.log(imageUrl);
+      // console.log(imageUrl);
 
       const classData = {
         ...data,
